@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Microbiology for Surgical Technologists – Chapter 3 Study Guide</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Arial, sans-serif; background: #EBF5FB; color: #1a1a2e; min-height: 100vh; }
+
+  header {
+    background: linear-gradient(135deg, #1C3A5E 0%, #2E5D8E 60%, #1A6B5A 100%);
+    color: white; padding: 22px 30px; text-align: center;
+  }
+  header h1 { font-size: 1.55rem; font-weight: bold; }
+  header p  { font-size: 0.88rem; margin-top: 5px; opacity: 0.85; }
+  header .badge {
+    display: inline-block; background: #E67E22; color: white;
+    border-radius: 20px; padding: 3px 14px; font-size: 0.78rem; margin-top: 8px;
+  }
+
+  .tab-bar {
+    display: flex; flex-wrap: wrap; justify-content: center;
+    background: #132840; padding: 8px 14px 0; gap: 4px;
+  }
+  .tab-bar button {
+    background: transparent; border: none; color: #AED6F1;
+    padding: 9px 14px; cursor: pointer; font-size: 0.82rem;
+    border-radius: 6px 6px 0 0; font-family: Arial, sans-serif;
+    border-bottom: 3px solid transparent; transition: all 0.2s;
+  }
+  .tab-bar button:hover { background: #1C3A5E; color: #fff; }
+  .tab-bar button.active {
+    background: #EBF5FB; color: #1C3A5E; font-weight: bold;
+    border-bottom: 3px solid #E67E22;
+  }
+
+  .tab-content { display: none; padding: 24px 28px; max-width: 960px; margin: 0 auto; }
+  .tab-content.active { display: block; }
+
+  h2 { color: #1C3A5E; font-size: 1.25rem; margin-bottom: 14px; border-left: 4px solid #E67E22; padding-left: 10px; }
+  h3 { color: #1A5276; font-size: 1.02rem; margin: 18px 0 8px; }
+
+  .card {
+    background: white; border-radius: 8px; padding: 18px 20px;
+    margin-bottom: 16px; box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    border-left: 4px solid #2E86C1;
+  }
+  .card.amber  { border-left-color: #E67E22; }
+  .card.green  { border-left-color: #1E8449; }
+  .card.red    { border-left-color: #C0392B; }
+  .card.purple { border-left-color: #7D3C98; }
+  .card.teal   { border-left-color: #1ABC9C; }
+  .card.gold   { border-left-color: #D4AC0D; }
+
+  .card-title { font-weight: bold; color: #1C3A5E; font-size: 0.97rem; margin-bottom: 6px; }
+  .card-sub   { font-size: 0.82rem; color: #2E86C1; font-style: italic; margin-bottom: 6px; }
+  .card p, .card li { font-size: 0.88rem; line-height: 1.6; color: #2c3e50; }
+  .card ul { margin-left: 16px; margin-top: 4px; }
+
+  .two-col   { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+  @media(max-width:680px){ .two-col,.three-col { grid-template-columns: 1fr; } }
+
+  .highlight-box {
+    background: #D6EAF8; border-radius: 8px; padding: 14px 18px;
+    margin: 14px 0; font-size: 0.88rem; line-height: 1.6; color: #1A5276;
+    border: 1px solid #AED6F1;
+  }
+  .highlight-box.amber { background: #FDEBD0; border-color: #F0B27A; color: #784212; }
+  .highlight-box.green { background: #D5F5E3; border-color: #82E0AA; color: #1E8449; }
+  .highlight-box.purple { background: #EBD5F5; border-color: #C39BD3; color: #4A235A; }
+
+  /* Gram stain steps */
+  .gram-steps { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; margin-top: 10px; }
+  .gram-step  {
+    border-radius: 8px; padding: 14px; text-align: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  }
+  .gram-step .step-num { font-size: 1.5rem; font-weight: bold; margin-bottom: 4px; }
+  .gram-step .step-title { font-size: 0.88rem; font-weight: bold; margin-bottom: 6px; }
+  .gram-step .step-body  { font-size: 0.82rem; line-height: 1.5; }
+
+  /* Scope comparison table */
+  .scope-table { width:100%; border-collapse:collapse; font-size:0.84rem; }
+  .scope-table th { background:#1C3A5E; color:white; padding:8px 10px; text-align:left; }
+  .scope-table td { padding:7px 10px; color:#2c3e50; vertical-align:top; }
+  .scope-table tr:nth-child(even) td { background:#EBF5FB; }
+  .scope-table tr:nth-child(odd)  td { background:white; }
+
+  /* Media cards */
+  .media-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:12px; }
+  .media-card { background:white; border-radius:8px; padding:14px; box-shadow:0 2px 5px rgba(0,0,0,0.07); }
+  .media-card .media-label { font-weight:bold; font-size:0.88rem; margin-bottom:5px; }
+  .media-card p { font-size:0.82rem; color:#555; line-height:1.5; }
+
+  /* Key Terms */
+  .term-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(265px,1fr)); gap:12px; }
+  .term-card {
+    background:white; border-radius:7px; padding:14px;
+    box-shadow:0 2px 5px rgba(0,0,0,0.07);
+    cursor:pointer; border-top:3px solid #2E86C1; transition:box-shadow 0.2s;
+  }
+  .term-card:hover { box-shadow:0 4px 12px rgba(0,0,0,0.13); }
+  .term-front { font-weight:bold; color:#1C3A5E; font-size:0.92rem; }
+  .term-back  { display:none; font-size:0.83rem; color:#444; margin-top:8px; line-height:1.5; border-top:1px solid #eee; padding-top:8px; }
+  .term-hint  { font-size:0.72rem; color:#888; margin-top:4px; }
+  .term-card.open .term-back { display:block; }
+
+  /* Quiz */
+  .quiz-q { background:white; border-radius:8px; padding:18px 20px; margin-bottom:18px; box-shadow:0 2px 6px rgba(0,0,0,0.08); }
+  .quiz-q p { font-weight:bold; color:#1C3A5E; margin-bottom:12px; font-size:0.93rem; }
+  .quiz-opt { display:block; width:100%; text-align:left; background:#EBF5FB; border:1px solid #AED6F1; border-radius:5px; padding:9px 14px; margin:5px 0; cursor:pointer; font-size:0.87rem; font-family:Arial,sans-serif; transition:background 0.15s; }
+  .quiz-opt:hover { background:#D6EAF8; }
+  .quiz-opt.correct { background:#D5F5E3; border-color:#27AE60; color:#1a5e2a; font-weight:bold; }
+  .quiz-opt.wrong   { background:#FDECEA; border-color:#E74C3C; color:#7B241C; }
+  .quiz-feedback    { font-size:0.82rem; margin-top:8px; padding:6px 10px; border-radius:4px; display:none; }
+  .quiz-feedback.show { display:block; }
+  .quiz-feedback.ok   { background:#D5F5E3; color:#1a5e2a; }
+  .quiz-feedback.no   { background:#FDECEA; color:#7B241C; }
+  #quiz-score { text-align:center; padding:16px; font-size:1rem; font-weight:bold; color:#1C3A5E; display:none; }
+  #submit-quiz { display:block; margin:18px auto 0; background:#E67E22; color:white; border:none; border-radius:6px; padding:10px 34px; font-size:0.95rem; cursor:pointer; font-family:Arial,sans-serif; }
+  #submit-quiz:hover { background:#CA6F1E; }
+
+  .section-intro { font-size:0.89rem; color:#2c3e50; line-height:1.6; margin-bottom:16px; }
+  .badge-sm { display:inline-block; padding:2px 8px; border-radius:10px; font-size:0.76rem; font-weight:bold; margin-right:4px; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Microbiology for Surgical Technologists — 3rd Edition</h1>
+  <p>Rodriguez &bull; Chapter 3: The Microbiology Laboratory</p>
+  <span class="badge">&#128300; CST Board Prep &nbsp;&bull;&nbsp; ATA College</span>
+</header>
+
+<div class="tab-bar">
+  <button class="active" onclick="showTab('overview',this)">Chapter Overview</button>
+  <button onclick="showTab('microscopes',this)">Microscopes</button>
+  <button onclick="showTab('gram',this)">Gram Stain</button>
+  <button onclick="showTab('staining',this)">Staining Methods</button>
+  <button onclick="showTab('media',this)">Culture Media</button>
+  <button onclick="showTab('serology',this)">Serology &amp; Analyses</button>
+  <button onclick="showTab('terms',this)">Key Terms</button>
+  <button onclick="showTab('quiz',this)">Quiz</button>
+</div>
+
+<!-- ════ TAB 1: OVERVIEW ════ -->
+<div id="overview" class="tab-content active">
+  <h2>Chapter Overview &amp; Clinical Significance</h2>
+  <p class="section-intro">Chapter 3 covers the microbiology laboratory — the types of personnel, equipment, microscopes, staining techniques, culture media, and specialized tests used to identify microorganisms. Understanding lab processes directly supports accurate specimen handling in the OR.</p>
+
+  <div class="card amber">
+    <div class="card-title">&#127981; Clinical Significance — Specimen Handling in the OR</div>
+    <ul>
+      <li>Surgical technologists must know how to deal with specimens collected during surgery to assure accurate analysis</li>
+      <li>You will handle: frozen sections, bacterial cultures, tissue specimens, amputated limbs, foreign bodies, cancerous tumors</li>
+      <li>Specimens must be properly <strong>identified, gently handled, and prepared</strong> with or without fixatives</li>
+      <li>All surgical specimens must be transported to the lab in a <strong>safe and timely manner</strong></li>
+      <li>Correct diagnosis depends on the entire team's accuracy — from the OR to the lab</li>
+    </ul>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="card-title">Lab Personnel</div>
+      <ul>
+        <li>Microbiologists study how organisms <strong>live, grow, and interact</strong> with their environments</li>
+        <li>Skilled technologists/technicians work under pathologists, researchers, or lab directors — much of their work performed without direct supervision</li>
+        <li>Must be: exacting, thorough, accurate, organized, and dedicated to the scientific process</li>
+        <li>Same moral and ethical standards as other allied health professionals</li>
+      </ul>
+    </div>
+    <div class="card teal">
+      <div class="card-title">Units of Measure</div>
+      <table style="width:100%;font-size:0.84rem;border-collapse:collapse;">
+        <tr style="background:#D1F2EB;"><th style="padding:4px 8px;text-align:left;">Microbe</th><th style="padding:4px 8px;text-align:left;">Size</th></tr>
+        <tr><td style="padding:4px 8px;">Bacteria</td><td style="padding:4px 8px;">0.2–3 µm (micrometers)</td></tr>
+        <tr style="background:#EBF5FB;"><td style="padding:4px 8px;">Protozoa</td><td style="padding:4px 8px;">2–200 µm</td></tr>
+        <tr><td style="padding:4px 8px;">Erythrocytes (RBCs)</td><td style="padding:4px 8px;">7 µm</td></tr>
+        <tr style="background:#EBF5FB;"><td style="padding:4px 8px;">Viruses</td><td style="padding:4px 8px;">10–300 nm (nanometers)</td></tr>
+      </table>
+      <p style="font-size:0.8rem;margin-top:8px;color:#666;">Standard units: micrometers (µm), nanometers (nm), angstroms (Å, historical), picometers (pm)</p>
+    </div>
+  </div>
+
+  <h3>Chapter Objectives</h3>
+  <div class="card blue">
+    <ul>
+      <li>Describe the parts of a compound microscope and other types of microscopes used in hospital or research labs</li>
+      <li>Describe various forms of culture media</li>
+      <li>Describe the procedure for performing a Gram stain analysis and discuss possible findings</li>
+      <li>Discuss the variety of laboratory studies available for classification of microorganisms</li>
+      <li>Apply critical thinking relating chapter material to the surgical environment</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ════ TAB 2: MICROSCOPES ════ -->
+<div id="microscopes" class="tab-content">
+  <h2>Types of Microscopes</h2>
+  <p class="section-intro">Different types of microscopes are suited for viewing different sizes and types of organisms. Knowing which microscope is needed for a given organism is clinically significant for surgical specimen analysis.</p>
+
+  <h3>Quick Reference Comparison</h3>
+  <table class="scope-table" style="margin-bottom:20px;">
+    <tr>
+      <th>Microscope</th><th>Mechanism</th><th>Best For</th><th>Magnification</th>
+    </tr>
+    <tr>
+      <td><strong>Compound (Bright-field)</strong></td>
+      <td>Series of lenses + light source</td>
+      <td>Bacteria, fungi, most stained specimens</td>
+      <td>40x – 2,500x</td>
+    </tr>
+    <tr>
+      <td><strong>Dark-field</strong></td>
+      <td>Opaque disc deflects light — only peripheral rays enter</td>
+      <td>Unstained/unstainable organisms; delicate structures</td>
+      <td>Similar to compound</td>
+    </tr>
+    <tr>
+      <td><strong>Phase-contrast</strong></td>
+      <td>Ring-shaped diaphragm + diffraction plate create halo illumination</td>
+      <td>Living cells; internal structures; flagellates</td>
+      <td>High resolution</td>
+    </tr>
+    <tr>
+      <td><strong>Fluorescence</strong></td>
+      <td>UV light + fluorochrome dyes</td>
+      <td>Rabies, syphilis (immunofluorescence); TB (auramine O)</td>
+      <td>Varied</td>
+    </tr>
+    <tr>
+      <td><strong>TEM (Electron)</strong></td>
+      <td>Electron beam through thin specimen</td>
+      <td>Viruses, internal cell structures (&lt;0.2 µm)</td>
+      <td>10,000x – 100,000x</td>
+    </tr>
+    <tr>
+      <td><strong>SEM (Electron)</strong></td>
+      <td>Electron beam scans surface; secondary electrons collected</td>
+      <td>3D surface structures; whole cells and viruses</td>
+      <td>High; 3D images</td>
+    </tr>
+  </table>
+
+  <h3>Compound (Bright-field) Microscope — Key Parts</h3>
+  <div class="card">
+    <div class="two-col">
+      <ul>
+        <li><strong>Condenser lens</strong> — controls amount of light from below; higher magnification needs more light</li>
+        <li><strong>Objective lens</strong> — adjusted to be closer to specimen from above</li>
+        <li><strong>Ocular lenses</strong> — eyepieces; binocular (both eyes) or monocular (one eye)</li>
+      </ul>
+      <ul>
+        <li><strong>High-dry lens</strong> — 40x magnification for larger microbes</li>
+        <li><strong>Oil immersion objective</strong> — 100x lens for unique microbial characteristics</li>
+        <li><strong>Resolution</strong> — clarity of image; ability to distinguish two objects at a specific distance apart</li>
+        <li><strong>Refractive index</strong> — creation of contrast between specimen and medium</li>
+      </ul>
+    </div>
+    <div class="highlight-box" style="margin-top:10px;">
+      Bacteria can be visualized with a compound microscope, but <strong>viruses cannot</strong> — they require an electron microscope.
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="card amber">
+      <div class="card-title">Dark-field Microscope</div>
+      <p>Used when microbes cannot be seen with light microscopy, cannot be stained by standard methods, or when staining distorts the microbe. The dark-field condenser replaces the normal condenser with an opaque disc — only peripheral rays of light enter the field of view, illuminating the specimen against a dark background.</p>
+    </div>
+    <div class="card">
+      <div class="card-title">Phase-contrast Microscope</div>
+      <p>Allows detailed visualization of internal structures of <strong>living cells</strong> including flagellates and granular microbes — without special staining. Light passes through a ring-shaped diaphragm creating halo illumination; refracted and unrefracted light rays are synchronized for high resolution.</p>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="card purple">
+      <div class="card-title">Fluorescence Microscope</div>
+      <p>Uses special filters; microbes stained with <strong>fluorochrome</strong> dyes are subjected to UV light on a dark field.</p>
+      <ul style="margin-top:8px;">
+        <li><strong>Fluorescein</strong> — yellow-green fluorescence</li>
+        <li><strong>Rhodamine</strong> — reddish-orange</li>
+        <li><strong>Auramine O</strong> — absorbed by <em>Mycobacterium tuberculosis</em>; glows yellow</li>
+        <li><strong>Fluorescein isothiocyanate</strong> — <em>Bacillus anthracis</em> appears apple green</li>
+        <li>Key use: <strong>immunofluorescence</strong> — rabies and syphilis diagnosis</li>
+      </ul>
+    </div>
+    <div class="card red">
+      <div class="card-title">Electron Microscopes — TEM vs. SEM</div>
+      <p>Use a beam of <strong>electrons instead of light</strong> — much higher resolving power. Can visualize viruses and structures smaller than 0.2 µm. Electromagnetic lens focuses electrons through a tube.</p>
+      <p style="margin-top:8px;"><strong>TEM</strong> — Electrons pass through thin section; 2.5 nm resolution; 10,000x–100,000x. Specimens must be dried and in vacuum; no live microbes. Weakness: limited penetrating power.</p>
+      <p style="margin-top:6px;"><strong>SEM</strong> — Electrons scan the surface; secondary electrons collected for 3D images. Advantages: 3D visualization, no need to slice specimens, whole cells and viruses visible.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ════ TAB 3: GRAM STAIN ════ -->
+<div id="gram" class="tab-content">
+  <h2>The Gram Stain — Step by Step</h2>
+  <p class="section-intro">Developed by Hans Christian Gram in 1884 and still widely used today, the Gram stain is the most important differential staining technique in clinical microbiology. It categorizes bacteria as Gram-positive (purple) or Gram-negative (pink/red) based on cell wall composition.</p>
+
+  <h3>Preparing the Smear (Before Staining)</h3>
+  <div class="card">
+    <ul>
+      <li>Spread small bacterial samples onto a microscope slide using a <strong>flamed loop</strong> — this is called a <strong>smear</strong></li>
+      <li>Allow to <strong>air dry</strong></li>
+      <li>Pass slide over a Bunsen burner flame several times (smear side up) — <strong>flaming kills bacteria and fixes</strong> them to the slide</li>
+      <li>Alternative fixation: use <strong>100% methanol</strong> instead of heat to fix the smear</li>
+    </ul>
+  </div>
+
+  <h3>The 6 Steps of Gram Staining</h3>
+  <div class="gram-steps">
+    <div class="gram-step" style="background:#EBD5F5;border:2px solid #7D3C98;">
+      <div class="step-num" style="color:#7D3C98;">1</div>
+      <div class="step-title" style="color:#4A235A;">Crystal Violet</div>
+      <div class="step-body">Apply purple primary dye (crystal violet) for 30 seconds. Both Gram+ and Gram− turn purple.</div>
+    </div>
+    <div class="gram-step" style="background:#FEF9E7;border:2px solid #D4AC0D;">
+      <div class="step-num" style="color:#D4AC0D;">2</div>
+      <div class="step-title" style="color:#7D6608;">Iodine Mordant</div>
+      <div class="step-body">Wash off crystal violet. Cover with iodine (mordant) for 30 seconds. Both bacteria remain purple.</div>
+    </div>
+    <div class="gram-step" style="background:#D5EEF8;border:2px solid #2471A3;">
+      <div class="step-num" style="color:#2471A3;">3</div>
+      <div class="step-title" style="color:#154360;">Ethanol Decolorizer</div>
+      <div class="step-body">Wash iodine, then apply decolorizing ethanol. Removes purple dye from Gram− bacteria only.</div>
+    </div>
+    <div class="gram-step" style="background:#FDECEA;border:2px solid #C0392B;">
+      <div class="step-num" style="color:#C0392B;">4</div>
+      <div class="step-title" style="color:#7B241C;">Safranin Counterstain</div>
+      <div class="step-body">Rinse ethanol. Apply safranin (red dye) for 1 minute. Gram− bacteria absorb red dye; Gram+ stay purple.</div>
+    </div>
+    <div class="gram-step" style="background:#EBD5F5;border:2px solid #7D3C98;">
+      <div class="step-num" style="color:#7D3C98;">+</div>
+      <div class="step-title" style="color:#4A235A;">Gram-Positive Result</div>
+      <div class="step-body">Retain crystal violet → appear <strong>dark purple/blue</strong>. Thick peptidoglycan cell wall traps the dye.</div>
+    </div>
+    <div class="gram-step" style="background:#FDECEA;border:2px solid #C0392B;">
+      <div class="step-num" style="color:#C0392B;">−</div>
+      <div class="step-title" style="color:#7B241C;">Gram-Negative Result</div>
+      <div class="step-body">Lose crystal violet → absorb safranin → appear <strong>pink/red</strong>. Thin peptidoglycan + outer lipid membrane.</div>
+    </div>
+  </div>
+
+  <div class="highlight-box purple" style="margin-top:20px;">
+    <strong>Why the difference?</strong> Gram-positive bacteria have a thick peptidoglycan cell wall that <strong>traps the crystal violet-iodine complex</strong> when decolorized — staying purple. Gram-negative bacteria have a thin peptidoglycan layer plus an outer lipid membrane that <strong>washes away</strong> during ethanol decolorization, allowing safranin to stain them red.
+  </div>
+
+  <h3>Clinical Significance of Gram Staining</h3>
+  <div class="two-col">
+    <div class="card purple">
+      <div class="card-title">&#128995; Gram-Positive Examples (Purple)</div>
+      <ul>
+        <li><em>Staphylococcus aureus</em> — MRSA; SSI pathogen</li>
+        <li><em>Streptococcus pyogenes</em> — Group A Strep; wound infections</li>
+        <li><em>Clostridium</em> species — anaerobic; gas gangrene, C. diff</li>
+        <li><em>Enterococcus</em> — GI/GU infections; VRE</li>
+        <li>Gram-positive antibiotics: penicillins, vancomycin</li>
+      </ul>
+    </div>
+    <div class="card red">
+      <div class="card-title">&#128308; Gram-Negative Examples (Pink/Red)</div>
+      <ul>
+        <li><em>Pseudomonas aeruginosa</em> — wound/catheter infections</li>
+        <li><em>Escherichia coli</em> — GI surgery SSI</li>
+        <li><em>Klebsiella pneumoniae</em> — pneumonia; UTI</li>
+        <li><em>Neisseria gonorrhoeae</em> — STI</li>
+        <li><em>Salmonella</em>, <em>Haemophilus influenzae</em></li>
+        <li>Often require broader-spectrum antibiotics</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card gold">
+    <div class="card-title">Gram-Variable Results</div>
+    <p>Some bacteria give <strong>inconsistent staining results</strong> — may appear both purple and pink in the same sample. This can occur with <em>Mycobacterium tuberculosis</em> (which requires acid-fast staining instead), very old bacterial cultures, or organisms with unusual cell wall compositions.</p>
+  </div>
+</div>
+
+<!-- ════ TAB 4: STAINING METHODS ════ -->
+<div id="staining" class="tab-content">
+  <h2>Laboratory Staining Methods</h2>
+  <p class="section-intro">Staining provides contrast that makes microorganisms visible under a microscope. Different staining techniques are used to identify different microbial structures and species.</p>
+
+  <div class="card teal">
+    <div class="card-title">Simple Stain</div>
+    <ul>
+      <li>Uses a <strong>single dye</strong> applied to a fixed smear, rinsed, and dried</li>
+      <li>Visualizes basic <strong>shape and structures</strong> of a microbe</li>
+      <li>Common simple stains: <strong>methylene blue, carbolfuchsin, safranin, crystal violet</strong></li>
+      <li>A drop of oil may be placed over the stained slide for better viewing</li>
+      <li>A <strong>mordant</strong> (chemical additive) may be added to enhance stain's ability to coat structures like flagella</li>
+    </ul>
+  </div>
+
+  <h3>Special Staining Methods</h3>
+
+  <div class="card amber">
+    <div class="card-title">Acid-Fast Staining</div>
+    <div class="card-sub">For organisms with waxy cell walls — primarily Mycobacterium species</div>
+    <ul>
+      <li>Binds only to bacteria with <strong>waxy chemical material</strong> in their cell wall</li>
+      <li>Used to identify all bacteria in the genus <strong><em>Mycobacterium</em></strong> (including TB and leprosy)</li>
+    </ul>
+    <p style="font-weight:bold;font-size:0.86rem;margin-top:10px;color:#784212;">Steps:</p>
+    <ol style="margin-left:16px;font-size:0.86rem;line-height:1.8;color:#2c3e50;">
+      <li>Apply <strong>carbolfuchsin</strong> (bright red dye) to fixed smear; heat several minutes to help penetrate waxy wall</li>
+      <li>Cool and rinse with water</li>
+      <li>Apply <strong>decolorizer</strong> (alcohol + acid)</li>
+      <li>Bacteria that <strong>retain red color</strong> = acid-fast (Mycobacterium)</li>
+      <li><strong>Methylene blue</strong> counterstain applied for non-acid-fast bacteria (appear blue)</li>
+    </ol>
+  </div>
+
+  <div class="three-col">
+    <div class="card" style="border-left-color:#1E8449;">
+      <div class="card-title">Negative Staining — Capsules</div>
+      <p style="font-size:0.85rem;">Capsule material is soluble in water — normal staining can wash it away. Instead:</p>
+      <ul style="font-size:0.84rem;margin-top:6px;">
+        <li>Bacteria mixed in <strong>India ink</strong> (creates dark background)</li>
+        <li>Simple stain (safranin) applied — capsule does NOT absorb stain</li>
+        <li>Result: <strong>colorless halo</strong> appears around stained bacterial cell against dark background</li>
+        <li>Capsule contributes to <strong>virulence</strong> — protects from phagocytosis</li>
+      </ul>
+    </div>
+    <div class="card" style="border-left-color:#E67E22;">
+      <div class="card-title">Spore Staining</div>
+      <p style="font-size:0.85rem;">Spore-forming bacteria survive harsh conditions:</p>
+      <ul style="font-size:0.84rem;margin-top:6px;">
+        <li>Primary stain: <strong>malachite green</strong> with heat (~5 min) to penetrate spore wall</li>
+        <li>Wash 30 seconds — removes malachite green from non-spore portions</li>
+        <li>Apply safranin counterstain to stain rest of the cell</li>
+        <li>Result: <strong>green spore</strong> within a red vegetative cell</li>
+        <li>Spores make bacteria resistant to heat, dry conditions, and disinfectants</li>
+      </ul>
+    </div>
+    <div class="card" style="border-left-color:#2471A3;">
+      <div class="card-title">Flagella Staining</div>
+      <p style="font-size:0.85rem;">Flagella provide bacterial motility but are too thin to see without special preparation:</p>
+      <ul style="font-size:0.84rem;margin-top:6px;">
+        <li>Requires a <strong>mordant</strong> + <strong>carbolfuchsin</strong></li>
+        <li>Mordant thickens the flagella until diameters are large enough to see under magnification</li>
+        <li>A tedious technique but confirms presence of motility structures</li>
+        <li>Flagella motility can also be observed with phase-contrast microscope</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="highlight-box amber" style="margin-top:4px;">
+    <strong>Virulence factors revealed by staining:</strong> Capsules (protect from phagocytosis), spores (resist sterilization), and flagella (enable movement toward nutrients and away from toxins) all contribute to bacterial virulence. Special staining methods allow the lab to identify bacteria that possess these dangerous structures.
+  </div>
+</div>
+
+<!-- ════ TAB 5: CULTURE MEDIA ════ -->
+<div id="media" class="tab-content">
+  <h2>Culture Media</h2>
+  <p class="section-intro">Culture media provide the controlled environment needed for bacteria to grow in the laboratory. Different media are designed to promote, inhibit, or differentiate bacterial growth for identification purposes.</p>
+
+  <div class="card">
+    <div class="card-title">Culture Media Basics</div>
+    <div class="two-col">
+      <ul>
+        <li>Provide optimal nutrients for colony growth (<strong>culture</strong>)</li>
+        <li>Microbiologist controls oxygen, heat, and pH</li>
+        <li>Must be <strong>sterile</strong> to prevent contamination</li>
+        <li>Must withstand incubation temperatures</li>
+      </ul>
+      <ul>
+        <li>Forms: <strong>broth</strong> (liquid) or <strong>agar</strong> (solid — Petri dishes or test tubes)</li>
+        <li><strong>Slants</strong> — test tubes at an angle for more surface area</li>
+        <li>Agar credited to Koch &amp; Hesse — actually developed by <strong>Hesse's wife</strong></li>
+        <li>Agar is irreplaceable — few microbes can break it down</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Types of Culture Media</h3>
+
+  <div class="card green">
+    <div class="card-title">Enriched Media — Promotes Growth of Fastidious Organisms</div>
+    <p class="card-sub">Fastidious organisms have complex nutritional requirements and won't grow on standard media</p>
+    <div class="two-col" style="margin-top:8px;">
+      <div>
+        <p style="font-weight:bold;font-size:0.86rem;color:#1E8449;margin-bottom:4px;">Blood Agar</p>
+        <ul>
+          <li>Nutrient agar + sheep erythrocytes (RBCs)</li>
+          <li>Also differential — identifies hemolytic bacteria</li>
+          <li><em>S. pyogenes</em> shows clear ring (beta-hemolysis)</li>
+        </ul>
+      </div>
+      <div>
+        <p style="font-weight:bold;font-size:0.86rem;color:#1E8449;margin-bottom:4px;">Chocolate Agar</p>
+        <ul>
+          <li>Nutrient agar + powdered hemoglobin (gives brown color)</li>
+          <li>Both enriched AND selective</li>
+          <li>No actual chocolate — named for color only</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="card amber">
+    <div class="card-title">Selective Media — Promotes Some Bacteria, Inhibits Others</div>
+    <div class="media-grid" style="margin-top:8px;">
+      <div class="media-card">
+        <div class="media-label" style="color:#784212;">MacConkey Agar</div>
+        <p>Bile salts + lactose + crystal violet. <strong>Gram-negative only</strong>. Lactose-fermenting bacteria appear pink; non-fermenting appear colorless. Differentiates Salmonella from related bacteria.</p>
+      </div>
+      <div class="media-card">
+        <div class="media-label" style="color:#784212;">Thayer-Martin Agar</div>
+        <p>Chocolate agar + extra nutrients + antimicrobial agent. Selective for <em>N. gonorrhoeae</em>.</p>
+      </div>
+      <div class="media-card">
+        <div class="media-label" style="color:#784212;">Mannitol Salt Agar (MSA)</div>
+        <p>Only allows <strong>salt-tolerant bacteria</strong> to grow. Also differential — <em>S. aureus</em> ferments mannitol, turning medium yellow.</p>
+      </div>
+      <div class="media-card">
+        <div class="media-label" style="color:#784212;">PEA &amp; CNA Agar</div>
+        <p>Blood agar with inhibitory substances. Selective for <strong>Gram-positive</strong> bacteria.</p>
+      </div>
+      <div class="media-card">
+        <div class="media-label" style="color:#784212;">Eosin Methylene Blue (EMB)</div>
+        <p>Inhibits Gram-positive; differentiates sugar fermentation by pH change. Crystal violet inhibits Gram-positive organisms.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="card-title">Differential Media — Distinguishes Colony Types</div>
+      <ul>
+        <li>Makes it easier to distinguish specific colonies from others on the same plate</li>
+        <li><strong>Blood agar</strong> — identifies hemolytic bacteria by clear ring (lysis of RBCs)</li>
+        <li><strong>MSA</strong> — identifies <em>S. aureus</em> by yellow color change when mannitol fermented</li>
+        <li>MacConkey agar is both selective AND differential</li>
+      </ul>
+    </div>
+    <div class="card red">
+      <div class="card-title">Reducing Media — For Anaerobic Bacteria</div>
+      <ul>
+        <li>Supports growth of <strong>anaerobic species</strong> by preventing oxygen exposure</li>
+        <li>Special chemicals, tight closures, and heating remove oxygen</li>
+        <li><strong>Anaerobic jars</strong> — used when transferring cultures to Petri dishes</li>
+        <li><strong>Anaerobic chamber</strong> — airtight chamber filled with inert gases; personnel use airtight gloves fixed to the chamber wall to manipulate samples</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card teal">
+    <div class="card-title">Rapid Identification Testing</div>
+    <ul>
+      <li>Manufacturer kits expedite test results — including for HIV and streptococcal infections</li>
+      <li>Some kits incorporate multiple types of culture media into one tube for faster results than traditional culture techniques</li>
+      <li>Allows for rapid clinical decision-making on antibiotic therapy</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ════ TAB 6: SEROLOGY & ANALYSES ════ -->
+<div id="serology" class="tab-content">
+  <h2>Serology &amp; Specialized Laboratory Analyses</h2>
+  <p class="section-intro">Beyond staining and culture, the microbiology lab uses immunological and molecular techniques to identify organisms and trace infection sources.</p>
+
+  <h3>Serology</h3>
+  <div class="two-col">
+    <div class="card">
+      <div class="card-title">Antibodies &amp; Antisera</div>
+      <ul>
+        <li><strong>Antibodies</strong> — proteins circulating in blood that bind to specific antigens or bacteria that activated their production</li>
+        <li><strong>Antisera</strong> — commercially produced antibodies used to identify unknown microorganisms</li>
+        <li>Unknown bacterium from patient tested against antisera → identified</li>
+      </ul>
+    </div>
+    <div class="card teal">
+      <div class="card-title">ELISA &amp; Slide Agglutination</div>
+      <ul>
+        <li><strong>ELISA</strong> (enzyme-linked immunosorbent assay) — used extensively with computer scanning for quick results</li>
+        <li><strong>Slide agglutination</strong> — drop of unknown bacteria in saline placed on slides; antiserum added; if cells <strong>clump (agglutinate)</strong> = positive, bacteria has affinity for that antiserum</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Specialized Enzymatic Tests</h3>
+  <div class="two-col">
+    <div class="card amber">
+      <div class="card-title">Catalase Test</div>
+      <ul>
+        <li>Enzyme <strong>catalase</strong> breaks down hydrogen peroxide</li>
+        <li>Bacteria producing catalase = <strong>catalase-positive</strong></li>
+        <li>Positive result: <strong>bubbling reaction</strong> when hydrogen peroxide applied</li>
+        <li>Easy identification marker for clinicians</li>
+        <li>Distinguishes <em>Staphylococcus</em> (catalase+) from <em>Streptococcus</em> (catalase−)</li>
+      </ul>
+    </div>
+    <div class="card red">
+      <div class="card-title">Coagulase Test</div>
+      <ul>
+        <li>Enzyme <strong>coagulase</strong> causes coagulation (clotting) of blood plasma</li>
+        <li>Considered a <strong>virulence factor</strong> — protects bacteria from phagocytosis</li>
+        <li>Test for <em>Staphylococcus</em> species:</li>
+        <li>If plasma <strong>clumps</strong> → likely <strong><em>S. aureus</em></strong> (coagulase-positive)</li>
+        <li>If <strong>no clumping</strong> → likely <em>S. epidermidis</em> or other <strong>CoNS</strong> (coagulase-negative staph) — <em>S. aureus</em> ruled out</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Molecular &amp; Advanced Analyses</h3>
+  <div class="three-col">
+    <div class="card" style="margin-bottom:0;">
+      <div class="card-title">Phage Typing</div>
+      <ul style="font-size:0.84rem;">
+        <li>Bacteriophages = bacterial viruses that lyse specific bacteria</li>
+        <li>Used to identify strains of <em>S. aureus</em>, <em>V. cholerae</em>, <em>Salmonella typhi</em>, <em>P. aeruginosa</em></li>
+        <li>Clear plaques on plates = lysis occurring</li>
+        <li><strong>Can match SSI source to a specific person</strong> (e.g., surgical team member)</li>
+      </ul>
+    </div>
+    <div class="card teal" style="margin-bottom:0;">
+      <div class="card-title">PCR Testing</div>
+      <ul style="font-size:0.84rem;">
+        <li><strong>qPCR / real-time PCR</strong> — amplifies and quantifies specific DNA</li>
+        <li><strong>RT-PCR</strong> — reverse transcriptase PCR; used for COVID-19 diagnosis</li>
+        <li><strong>RT-LAMP</strong> — provides results in ~30 minutes</li>
+        <li>Most sensitive and specific molecular diagnostic method</li>
+      </ul>
+    </div>
+    <div class="card purple" style="margin-bottom:0;">
+      <div class="card-title">Nucleic Acid Methods</div>
+      <ul style="font-size:0.84rem;">
+        <li><strong>Hybridization</strong> — measures DNA similarity between two organisms; stronger binding = more related</li>
+        <li><strong>Nucleic acid-base composition</strong> — restriction enzyme test creates "DNA fingerprints"</li>
+        <li><strong>Amino acid sequencing</strong> — compares protein sequences; more similar = more evolutionarily related</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="two-col" style="margin-top:14px;">
+    <div class="card" style="border-left-color:#1E8449;">
+      <div class="card-title">Flow Cytometry</div>
+      <p>Bacteria flow through a small opening; detected by difference in <strong>electrical conductivity</strong> between bacterial cells and the fluid medium. Allows rapid counting and sorting of cells.</p>
+    </div>
+    <div class="card gold">
+      <div class="card-title">Other Analyses</div>
+      <ul>
+        <li><strong>CRISPR / CRISPR-Cas9 / CRISPR-Cas13</strong> — DNA/RNA genome editing being explored for diagnostic and therapeutic uses, especially for non-specific COVID-19 presentation</li>
+        <li><strong>Hanging drop technique</strong> — first used by Koch; observes live bacterial motility under microscope without drying</li>
+        <li><strong>Numerical taxonomy</strong> — compares morphologic/biochemical characteristics; 90%+ match = same species</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ════ TAB 7: KEY TERMS ════ -->
+<div id="terms" class="tab-content">
+  <h2>Key Terms — Chapter 3</h2>
+  <p class="section-intro">Click any card to reveal the definition.</p>
+  <div class="term-grid">
+
+    <div class="term-card" onclick="this.classList.toggle('open')">
+      <div class="term-front">Acid-fast Staining</div><div class="term-hint">Click to reveal</div>
+      <div class="term-back">Staining technique that binds only to bacteria with a waxy cell wall — specifically Mycobacterium species. Carbolfuchsin (red dye) is applied with heat; bacteria retaining red color after decolorization are acid-fast.</div>
+    </div>
+
+    <div class="term-card" onclick="this.classList.toggle('open')">
+      <div class="term-front">Anaerobic Chamber</div><div class="term-hint">Click to reveal</div>
+      <div class="term-back">An airtight chamber filled with inert gases used to culture anaerobic bacteria without oxygen exposure. Lab personnel insert their hands into airtight gloves fixed to the chamber wall to manipulate samples.</div>
+    </div>
+
+    <div class="term-card" onclick="this.classList.toggle('open')">
+      <div class="term-front">Antibodies</div><div class="term-hint">Click to reveal</div>
+      <div class="term-back">Proteins circulating in blood that bind to specific antigens or bacteria that triggered their production. Used in serology testing (ELISA, agglutination) to identify unknown microorganisms.</div>
+    </div>
+
+    <div class="term-card" onclick="this.classList.toggle('open')">
+      <div class="term-front">Antisera</div><div class="term-hint">Click to reveal</div>
+      <div class="term-back">Commercially produced antibodies used to identify microorganisms in serology tests. An unknown bacterium is tested against antisera to determine its identity through antigen-antibody binding.</div>
+    </div>
+
+    <div class="term-card" onclick="this.classList.toggle('open')">
+      <div class="term-front">Condenser Lens</div><div class="term-hint">Click to reveal</div>
+      <div class="term-back">Part of a compound microscope that controls the amount of light shining on the specimen from below. Higher magnification requires more light; the condenser focuses light onto the specimen.</div>
+    </div>
+
+    <div class="term-card" onclick="this.classList.toggle('open')">
+      <div class="term-front">Culture</div><div class="term-hint">Click to reveal</div>
+      <div class="term-back">The colony growth of bacteria supported by a specific culture medium in a controlled laboratory environment. Allows microbiologists to study, identify, and test microbial specimens.</div>
+    </div>
+
+    <div class="term-card" onclick="this.classList.toggle('open')">
+      <div class="term-front">Culture Media</div><div class="term-hint">Click to reveal</div>
+      <div class="term-back">Nutrient-containing substances used in the laboratory to grow bacterial species. Must be sterile and able to withstand incubation temperatures. Forms include broth (liquid) and agar (solid). Types: enriched, selective, differential, reducing.</div>
+    </div>
+
+    <div class="term-card" onclick="this.classList.toggle('open')">
+      <div class="term-front">Differential Media</div><div class="term-hint">Click to reveal</div>
+      <div class="term-back">Culture media that makes it easier to distinguish specific colonies from other colonies growing on the same Petri dish. Examples: blood agar (identifies hemolytic bacteria), MSA (identifies S. aureus by yellow color change).</div>
+    </div>
+
+    <div class="term-card" onclick="this.classList.toggle('open')">
+      <div class="term-front">ELISA</div><div class="term-hint">Click to reveal</div>
+      <div class="term-back">Enzyme-linked immunosorbent assay — a serological test used extensively in labs with computer scanning for quick results. Tests for specific antibodies or antigens in a patient sample.</div>
+    </div>
+
+    <div class="term-card" onclick="this.classList.toggle('open')">
+      <div class="term-front">Enriched Media</div><div class="term-hint">Click to reveal</div>
+      <div class="term-back">Culture media containing extra nutrients to promote the growth of fastidious organisms — bacteria with complex nutritional requirements that won't grow on standard media. Examples: blood agar, chocolate agar.</div>
+    </div>
+
+    <div class="term-card" onclick="this.classList.toggle('open')">
+      <div class="term-front">Fastidious</div><div class="term-hint">Click to reveal</div>
+      <div class="term-back">Describes bacteria with complex nutritional requirements that will not grow outside of living cells or without enriched media. Must be cultured in living animals, cell cultures, or chicken egg embryos, or on enriched media like blood agar or chocolate agar.</div>
+    </div>
+
+    <div class="term-card" onclick="this.classList.toggle('open')">
+      <div class="term-front">Flagella Staining</div><div class="term-hint">Click to reveal</div>
+      <div class="term-back">A staining technique using a mordant and carbolfuchsin to thicken bacterial flagella (motility structures) enough to be visible under magnification. Flagella cannot be seen without staining under a compound light microscope.</div>
+    </div>
+
+    <div class="term-card" onclick="this.classList.toggle('open')">
+      <div class="term-front">Fluorochrome</div><div class="term-hint">Click to reveal</div>
+      <div class="term-back">Fluorescent dye used with a fluorescence microscope to stain microorganisms for viewing under ultraviolet light. Examples: fluorescein (yellow-green), rhodamine (reddish-orange), auramine O (used for TB detection).</div>
+    </div>
+
+    <div class="term-card" onclick="this.classList.toggle('open')">
+      <div class="term-front">Gram Stain</div><div class="term-hint">Click to reveal</div>
+      <div class="term-back">Differential staining technique developed by Hans Christian Gram in 1884. Uses crystal violet, iodine mordant, ethanol decolorizer, and safranin counterstain to classify bacteria as Gram-positive (purple) or Gram-negative (pink/red) based on cell wall composition.</div>
+    </div>
+
+    <div class="term-card" onclick="this.classList.toggle('open')">
+      <div class="term-front">MacConkey Agar</div><div class="term-hint">Click to reveal</div>
+      <div class="term-back">A selective AND differential culture medium containing bile salts, lactose, and crystal violet. Grows only Gram-negative bacteria. Lactose-fermenting bacteria produce pink colonies; non-fermenting bacteria appear colorless. Used to distinguish pathogenic Salmonella from related species.</div>
+    </div>
+
+    <div class="term-card" onclick="this.classList.toggle('open')">
+      <div class="term-front">Mordant</div><div class="term-hint">Click to reveal</div>
+      <div class="term-back">A chemical additive used in staining to enhance the stain's ability to coat cell structures. In Gram staining, iodine acts as a mordant that fixes crystal violet to the cell wall. Also used in flagella staining to thicken flagella for visibility.</div>
+    </div>
+
+    <div class="term-card" onclick="this.classList.toggle('open')">
+      <div class="term-front">Ocular Lenses</div><div class="term-hint">Click to reveal</div>
+      <div class="term-back">The eyepieces of a microscope. Can be binocular (two eyepieces, for both eyes) or monocular (one eyepiece, one eye). Part of the compound light microscope through which the observer views the magnified image.</div>
+    </div>
+
+    <div class="term-card" onclick="this.classList.toggle('open')">
+      <div class="term-front">Oil Immersion Objective</div><div class="term-hint">Click to reveal</div>
+      <div class="term-back">The 100x objective lens used with a drop of immersion oil to view unique microbial characteristics under a compound light microscope. The oil has the same refractive index as glass, reducing light diffraction and improving resolution at high magnification.</div>
+    </div>
+
+    <div class="term-card" onclick="this.classList.toggle('open')">
+      <div class="term-front">Phage Typing</div><div class="term-hint">Click to reveal</div>
+      <div class="term-back">A technique using bacteriophages (bacterial viruses) to identify specific bacterial strains. Each phage infects only specific bacteria. Clear plaques on culture plates indicate lysis. Used to identify S. aureus, Salmonella typhi, P. aeruginosa, and can trace SSI source to a specific individual.</div>
+    </div>
+
+    <div class="term-card" onclick="this.classList.toggle('open')">
+      <div class="term-front">Refractive Index</div><div class="term-hint">Click to reveal</div>
+      <div class="term-back">The creation of contrast between a specimen and the medium in which it is suspended. A clear image under a compound microscope requires a fairly dramatic contrast (refractive index) between the specimen and the surrounding medium.</div>
+    </div>
+
+    <div class="term-card" onclick="this.classList.toggle('open')">
+      <div class="term-front">Reducing Media</div><div class="term-hint">Click to reveal</div>
+      <div class="term-back">Special culture media designed to support the growth of anaerobic bacteria by removing oxygen. Uses special chemicals, tight container closure, and heating. Anaerobic jars or anaerobic chambers (filled with inert gas) prevent oxygen exposure.</div>
+    </div>
+
+    <div class="term-card" onclick="this.classList.toggle('open')">
+      <div class="term-front">Resolution</div><div class="term-hint">Click to reveal</div>
+      <div class="term-back">The clarity of a microscope image — the ability to distinguish two objects at a specific distance apart. Higher magnification requires better resolution. Electron microscopes have far greater resolving power than light microscopes.</div>
+    </div>
+
+    <div class="term-card" onclick="this.classList.toggle('open')">
+      <div class="term-front">Selective Media</div><div class="term-hint">Click to reveal</div>
+      <div class="term-back">Culture media that prevents growth of specific bacteria while allowing proliferation of selected species. Examples: MacConkey agar (Gram-negative only), Thayer-Martin (N. gonorrhoeae), PEA/CNA (Gram-positive), MSA (salt-tolerant bacteria).</div>
+    </div>
+
+    <div class="term-card" onclick="this.classList.toggle('open')">
+      <div class="term-front">Simple Stain</div><div class="term-hint">Click to reveal</div>
+      <div class="term-back">A staining method using a single dye applied to a fixed smear to visualize the basic shape and structure of a microbe. Common simple stains: methylene blue, carbolfuchsin, safranin, crystal violet. A mordant may be added to enhance staining of specific structures.</div>
+    </div>
+
+    <div class="term-card" onclick="this.classList.toggle('open')">
+      <div class="term-front">Slants</div><div class="term-hint">Click to reveal</div>
+      <div class="term-back">Test tubes of agar medium positioned at an angle during solidification to produce a slanted surface area. The angled surface provides more area for bacterial growth compared to an upright tube. Used for culturing and storing bacterial specimens.</div>
+    </div>
+
+    <div class="term-card" onclick="this.classList.toggle('open')">
+      <div class="term-front">Smear</div><div class="term-hint">Click to reveal</div>
+      <div class="term-back">A thin layer of bacterial sample spread on a microscope slide using a flamed loop before staining. Must be air-dried and then heat-fixed (or methanol-fixed) to adhere the bacteria to the slide before staining.</div>
+    </div>
+
+    <div class="term-card" onclick="this.classList.toggle('open')">
+      <div class="term-front">Spore</div><div class="term-hint">Click to reveal</div>
+      <div class="term-back">A protective dormant structure formed by certain bacteria (e.g., Clostridium, Bacillus) when environmental conditions are unfavorable. Spores are highly resistant to heat, drying, and disinfection. Require special staining (malachite green) for visualization.</div>
+    </div>
+
+    <div class="term-card" onclick="this.classList.toggle('open')">
+      <div class="term-front">Virulence</div><div class="term-hint">Click to reveal</div>
+      <div class="term-back">The degree to which a microorganism is capable of causing disease. Virulence factors include capsules (resist phagocytosis), toxins, spores (resist destruction), coagulase (protect from inflammatory response), and flagella (enable movement).</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ════ TAB 8: QUIZ ════ -->
+<div id="quiz" class="tab-content">
+  <h2>Chapter 3 Practice Quiz</h2>
+  <p class="section-intro" style="margin-bottom:20px;">Select the best answer for each question, then submit for your score.</p>
+
+  <div class="quiz-q">
+    <p>1. In the Gram staining procedure, what role does iodine play?</p>
+    <button class="quiz-opt" data-correct="false" onclick="pickOpt(this)">It is the primary dye that stains all bacteria purple</button>
+    <button class="quiz-opt" data-correct="true"  onclick="pickOpt(this)">It acts as a mordant, fixing the crystal violet dye to the cell wall</button>
+    <button class="quiz-opt" data-correct="false" onclick="pickOpt(this)">It decolorizes Gram-negative bacteria</button>
+    <button class="quiz-opt" data-correct="false" onclick="pickOpt(this)">It is the counterstain that makes Gram-negative bacteria appear red</button>
+    <div class="quiz-feedback ok">&#10003; Correct! Iodine acts as a mordant in the Gram stain — it fixes the crystal violet dye to the bacterial cell wall. After iodine is applied, both Gram-positive and Gram-negative bacteria appear purple. The decolorization step (ethanol) then separates them.</div>
+    <div class="quiz-feedback no">&#10007; Incorrect. Iodine functions as a mordant in the Gram stain. It fixes the primary crystal violet dye to the cell wall. Crystal violet is the primary stain (purple), ethanol is the decolorizer, and safranin is the red counterstain.</div>
+  </div>
+
+  <div class="quiz-q">
+    <p>2. Which type of microscope would be most appropriate for visualizing viruses?</p>
+    <button class="quiz-opt" data-correct="false" onclick="pickOpt(this)">Phase-contrast microscope</button>
+    <button class="quiz-opt" data-correct="false" onclick="pickOpt(this)">Dark-field microscope</button>
+    <button class="quiz-opt" data-correct="false" onclick="pickOpt(this)">Fluorescence microscope</button>
+    <button class="quiz-opt" data-correct="true"  onclick="pickOpt(this)">Electron microscope (TEM or SEM)</button>
+    <div class="quiz-feedback ok">&#10003; Correct! Viruses are too small to be visualized with a light microscope — they range from 10–300 nm. An electron microscope (TEM resolves objects as close as 2.5 nm; SEM visualizes surface structures) is required to see viral particles.</div>
+    <div class="quiz-feedback no">&#10007; Incorrect. Viruses (10–300 nm) are too small for light microscopes including compound, dark-field, phase-contrast, and fluorescence types. An electron microscope — TEM (transmission) or SEM (scanning) — is required for viral visualization.</div>
+  </div>
+
+  <div class="quiz-q">
+    <p>3. A laboratory culture plate shows pink colonies on MacConkey agar. What does this indicate?</p>
+    <button class="quiz-opt" data-correct="false" onclick="pickOpt(this)">The bacteria are Gram-positive cocci</button>
+    <button class="quiz-opt" data-correct="false" onclick="pickOpt(this)">The bacteria have destroyed the red blood cells in the agar</button>
+    <button class="quiz-opt" data-correct="true"  onclick="pickOpt(this)">The bacteria are Gram-negative and fermenting lactose</button>
+    <button class="quiz-opt" data-correct="false" onclick="pickOpt(this)">The bacteria are acid-fast organisms</button>
+    <div class="quiz-feedback ok">&#10003; Correct! MacConkey agar is selective for Gram-negative bacteria. Pink colonies indicate lactose-fermenting (LF) Gram-negative bacteria. Non-lactose-fermenting Gram-negative bacteria appear colorless on MacConkey agar.</div>
+    <div class="quiz-feedback no">&#10007; Incorrect. MacConkey agar selects for Gram-negative bacteria (Gram-positive cannot grow on it). Pink colonies = lactose-fermenting Gram-negative bacteria. Colorless colonies = non-lactose-fermenting Gram-negative bacteria.</div>
+  </div>
+
+  <div class="quiz-q">
+    <p>4. When performing a Gram stain and the result shows a purple bacterium, what does this indicate about the cell wall?</p>
+    <button class="quiz-opt" data-correct="false" onclick="pickOpt(this)">The cell wall is thin with an outer lipid membrane</button>
+    <button class="quiz-opt" data-correct="false" onclick="pickOpt(this)">The bacterium has a waxy cell wall containing mycolic acid</button>
+    <button class="quiz-opt" data-correct="true"  onclick="pickOpt(this)">The cell wall has a thick peptidoglycan layer that retained the crystal violet-iodine complex</button>
+    <button class="quiz-opt" data-correct="false" onclick="pickOpt(this)">The bacterium does not have a cell wall</button>
+    <div class="quiz-feedback ok">&#10003; Correct! Gram-positive bacteria (purple) have a THICK peptidoglycan cell wall that traps the crystal violet-iodine complex during the ethanol decolorization step. The dye cannot be washed out, so the bacteria retain the purple color.</div>
+    <div class="quiz-feedback no">&#10007; Incorrect. Purple = Gram-positive. These bacteria have a thick peptidoglycan cell wall that traps the crystal violet-iodine complex. The thick wall prevents ethanol from removing the purple dye. Gram-negative bacteria (pink) have a thin peptidoglycan layer and an outer lipid membrane.</div>
+  </div>
+
+  <div class="quiz-q">
+    <p>5. Which culture medium is specifically selective for Neisseria gonorrhoeae?</p>
+    <button class="quiz-opt" data-correct="false" onclick="pickOpt(this)">Blood agar</button>
+    <button class="quiz-opt" data-correct="false" onclick="pickOpt(this)">MacConkey agar</button>
+    <button class="quiz-opt" data-correct="true"  onclick="pickOpt(this)">Thayer-Martin agar</button>
+    <button class="quiz-opt" data-correct="false" onclick="pickOpt(this)">Mannitol salt agar</button>
+    <div class="quiz-feedback ok">&#10003; Correct! Thayer-Martin agar is a chocolate agar containing extra nutrients and an antimicrobial agent selective for Neisseria gonorrhoeae. Mannitol salt agar is for salt-tolerant bacteria (S. aureus). MacConkey is for Gram-negative differentiation. Blood agar is enriched/differential.</div>
+    <div class="quiz-feedback no">&#10007; Incorrect. Thayer-Martin agar is the selective medium for N. gonorrhoeae. It is a chocolate agar base with extra nutrients and an antimicrobial agent. Blood agar is for hemolysis detection; MacConkey is for Gram-negative/lactose fermentation; MSA is for salt-tolerant bacteria.</div>
+  </div>
+
+  <div class="quiz-q">
+    <p>6. A coagulase test is performed on bacteria from a wound culture. The plasma does NOT clump. What organism is most likely ruled OUT?</p>
+    <button class="quiz-opt" data-correct="false" onclick="pickOpt(this)">Streptococcus pyogenes</button>
+    <button class="quiz-opt" data-correct="false" onclick="pickOpt(this)">Staphylococcus epidermidis</button>
+    <button class="quiz-opt" data-correct="true"  onclick="pickOpt(this)">Staphylococcus aureus</button>
+    <button class="quiz-opt" data-correct="false" onclick="pickOpt(this)">Pseudomonas aeruginosa</button>
+    <div class="quiz-feedback ok">&#10003; Correct! S. aureus is coagulase-positive — it causes plasma to clump. If plasma does NOT clump (negative coagulase test), S. aureus is ruled out. The bacteria are likely S. epidermidis or other coagulase-negative Staphylococcus (CoNS).</div>
+    <div class="quiz-feedback no">&#10007; Incorrect. The coagulase test distinguishes S. aureus (coagulase-positive = plasma clumps) from other Staph species. No clumping = coagulase-negative, which rules OUT S. aureus and suggests S. epidermidis or another CoNS species.</div>
+  </div>
+
+  <div class="quiz-q">
+    <p>7. What is the purpose of the acid-fast staining technique?</p>
+    <button class="quiz-opt" data-correct="false" onclick="pickOpt(this)">To differentiate Gram-positive from Gram-negative bacteria</button>
+    <button class="quiz-opt" data-correct="false" onclick="pickOpt(this)">To visualize bacterial spores using malachite green</button>
+    <button class="quiz-opt" data-correct="true"  onclick="pickOpt(this)">To identify Mycobacterium species by their waxy cell wall that retains carbolfuchsin dye</button>
+    <button class="quiz-opt" data-correct="false" onclick="pickOpt(this)">To visualize bacterial flagella using a mordant and carbolfuchsin</button>
+    <div class="quiz-feedback ok">&#10003; Correct! Acid-fast staining identifies Mycobacterium species (including M. tuberculosis and M. leprae) based on their uniquely waxy cell walls. The waxy wall retains the carbolfuchsin (red) dye even after decolorization with alcohol-acid mixture. Acid-fast bacteria appear red; non-acid-fast appear blue (methylene blue counterstain).</div>
+    <div class="quiz-feedback no">&#10007; Incorrect. Acid-fast staining identifies Mycobacterium species. These bacteria have a waxy mycolic acid cell wall that retains the carbolfuchsin (bright red) dye after acid-alcohol decolorization. Gram stain differentiates Gram+/−; malachite green stains spores; mordant + carbolfuchsin identifies flagella.</div>
+  </div>
+
+  <div class="quiz-q">
+    <p>8. Phage typing from a postoperative wound infection reveals the same bacteriophage pattern as a member of the surgical team. What does this finding indicate?</p>
+    <button class="quiz-opt" data-correct="false" onclick="pickOpt(this)">The bacterial strain is resistant to all antibiotics</button>
+    <button class="quiz-opt" data-correct="true"  onclick="pickOpt(this)">The surgical team member may be the source of the patient's infection</button>
+    <button class="quiz-opt" data-correct="false" onclick="pickOpt(this)">The infection is viral, not bacterial</button>
+    <button class="quiz-opt" data-correct="false" onclick="pickOpt(this)">The bacteria are Gram-negative organisms</button>
+    <div class="quiz-feedback ok">&#10003; Correct! Phage typing can match the bacteriophage pattern of bacteria from an SSI to the same bacterial strain carried by a specific person. Matching phage typing results between a patient's wound culture and a surgical team member strongly suggests that person is the infection source.</div>
+    <div class="quiz-feedback no">&#10007; Incorrect. Phage typing is used to trace the source of infections. Bacteriophages infect only specific bacteria — matching phage patterns between a patient's SSI and a surgical team member indicates that person may be the source of the infecting organism.</div>
+  </div>
+
+  <div class="quiz-q">
+    <p>9. In spore staining, what color does the bacterial spore appear after the procedure is complete?</p>
+    <button class="quiz-opt" data-correct="false" onclick="pickOpt(this)">Purple, due to crystal violet retention</button>
+    <button class="quiz-opt" data-correct="false" onclick="pickOpt(this)">Red, from carbolfuchsin dye</button>
+    <button class="quiz-opt" data-correct="true"  onclick="pickOpt(this)">Green, from malachite green primary stain, within a red vegetative cell</button>
+    <button class="quiz-opt" data-correct="false" onclick="pickOpt(this)">Colorless against a dark India ink background</button>
+    <div class="quiz-feedback ok">&#10003; Correct! In spore staining: malachite green (primary stain, applied with heat) penetrates and stains the spore green. Washing removes malachite green from the rest of the cell. Safranin counterstain colors the vegetative portion of the cell red. Final result: green spore within a red cell.</div>
+    <div class="quiz-feedback no">&#10007; Incorrect. Spore staining uses malachite green (with heat) as the primary stain — it penetrates the spore and stains it green. The safranin counterstain then stains the rest of the bacterial cell red. Result: a green spore within a red vegetative cell. Colorless against dark background = capsule staining.</div>
+  </div>
+
+  <div class="quiz-q">
+    <p>10. A surgical technologist hands a tissue biopsy specimen to the circulator. Which of the following is the MOST important responsibility regarding this specimen?</p>
+    <button class="quiz-opt" data-correct="false" onclick="pickOpt(this)">Placing it in the nearest available container without a label</button>
+    <button class="quiz-opt" data-correct="false" onclick="pickOpt(this)">Waiting until the end of the procedure to transport all specimens together</button>
+    <button class="quiz-opt" data-correct="true"  onclick="pickOpt(this)">Properly identifying the specimen, handling it appropriately, and transporting it to the lab safely and in a timely manner</button>
+    <button class="quiz-opt" data-correct="false" onclick="pickOpt(this)">Only the pathologist is responsible for specimen handling — it is not the surgical technologist's concern</button>
+    <div class="quiz-feedback ok">&#10003; Correct! Proper specimen identification, appropriate handling (with or without fixatives as required), and safe, timely transport to the laboratory are essential responsibilities shared by the entire surgical team. Errors in any of these steps can result in an incorrect diagnosis for the patient.</div>
+    <div class="quiz-feedback no">&#10007; Incorrect. The surgical team — including the surgical technologist — shares responsibility for proper specimen identification, handling, and transport. Specimens must be properly labeled, handled with appropriate technique (fixatives when required), and transported safely and promptly to ensure accurate diagnosis.</div>
+  </div>
+
+  <button id="submit-quiz" onclick="submitQuiz()">Submit Quiz</button>
+  <div id="quiz-score"></div>
+</div>
+
+<script>
+function showTab(id, btn) {
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-bar button').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+function pickOpt(btn) {
+  const q = btn.closest('.quiz-q');
+  if (q.dataset.answered) return;
+  q.dataset.answered = '1';
+  const correct = btn.dataset.correct === 'true';
+  btn.classList.add(correct ? 'correct' : 'wrong');
+  if (!correct) q.querySelectorAll('.quiz-opt[data-correct="true"]').forEach(b => b.classList.add('correct'));
+  const fbs = q.querySelectorAll('.quiz-feedback');
+  fbs[correct ? 0 : 1].classList.add('show');
+  q.querySelectorAll('.quiz-opt').forEach(b => b.style.pointerEvents = 'none');
+}
+function submitQuiz() {
+  const questions = document.querySelectorAll('.quiz-q');
+  let score = 0;
+  questions.forEach(q => {
+    if (q.dataset.answered) {
+      const chosen = q.querySelector('.quiz-opt.correct');
+      if (chosen && chosen.dataset.correct === 'true') score++;
+    }
+  });
+  const scoreDiv = document.getElementById('quiz-score');
+  scoreDiv.style.display = 'block';
+  const pct = Math.round((score/10)*100);
+  const msg = pct >= 90 ? '&#127942; Excellent! Board-exam ready on this material.' :
+              pct >= 70 ? '&#128077; Good work. Review the questions you missed.' :
+              '&#128218; Review Chapter 3 and try again — focus on Gram Stain and Culture Media tabs.';
+  scoreDiv.innerHTML = 'Score: ' + score + ' / 10 &nbsp;(' + pct + '%)&nbsp; &mdash; &nbsp;' + msg;
+}
+</script>
+</body>
+</html>
